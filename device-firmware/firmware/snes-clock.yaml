@@ -7,8 +7,9 @@ substitutions:
   ota_password: build-only-do-not-deploy
   firmware_download_user: build-only
   firmware_download_password: build-only
+  firmware_download_host: firmware.example
   firmware_version: sntl-2.2.0
-  firmware_manifest_url: https://raw.githubusercontent.com/zeekens/snes-mari-oclock/main/firmware/releases/stable.json
+  firmware_manifest_url: https://firmware.example/manifest/stable.json
 
 esphome:
   name: ${device_name}
@@ -152,6 +153,7 @@ http_request:
 firmware_transport:
   id: private_firmware_http
   http_request_id: firmware_http
+  download_host: ${firmware_download_host}
   username: ${firmware_download_user}
   password: ${firmware_download_password}
 

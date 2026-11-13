@@ -1,9 +1,10 @@
 #pragma once
 #include <string>
 namespace snes {
-// Download credentials are scoped to this exact HTTPS host and release directory.
-inline bool firmware_url_allowed(const std::string &url) {
-  const std::string prefix = "https://firmware.example/clock-firmware/releases/";
+// Download credentials are scoped to the provisioned HTTPS host and release directory.
+inline bool firmware_url_allowed(const std::string &url, const std::string &host) {
+  if (host.empty()) return false;
+  const std::string prefix = "https://" + host + "/clock-firmware/releases/";
   if (url.compare(0, prefix.size(), prefix) != 0) return false;
   const auto filename = url.substr(prefix.size());
   return filename.size() > 4 && filename.substr(filename.size()-4) == ".bin" &&

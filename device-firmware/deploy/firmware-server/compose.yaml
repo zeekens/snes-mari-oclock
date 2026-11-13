@@ -15,7 +15,7 @@ services:
     labels:
       traefik.enable: 'true'
       traefik.docker.network: proxy
-      traefik.http.routers.snes-firmware.rule: Host(`firmware.example`) && PathPrefix(`/clock-firmware/`)
+      traefik.http.routers.snes-firmware.rule: Host(`${FIRMWARE_DOWNLOAD_HOST:?Set FIRMWARE_DOWNLOAD_HOST in the local .env}`) && PathPrefix(`/clock-firmware/`)
       traefik.http.routers.snes-firmware.entrypoints: https
       traefik.http.routers.snes-firmware.tls: 'true'
       traefik.http.routers.snes-firmware.tls.certresolver: cloudflare
