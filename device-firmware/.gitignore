@@ -6,4 +6,5 @@ __pycache__/
 *.elf
 *.log
 deploy/firmware-server/htpasswd
+deploy/firmware-server/.env
 deploy/firmware-server/releases/

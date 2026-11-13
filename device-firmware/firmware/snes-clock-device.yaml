@@ -8,3 +8,5 @@ substitutions:
   ota_password: !secret ota_password
   firmware_download_user: !secret firmware_download_user
   firmware_download_password: !secret firmware_download_password
+  firmware_download_host: !secret firmware_download_host
+  firmware_manifest_url: !secret firmware_manifest_url

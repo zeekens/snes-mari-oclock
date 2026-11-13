@@ -1,4 +1,4 @@
-"""Create a public ESPHome update manifest; never copy the private binary to GitHub."""
+"""Create a private ESPHome update manifest without copying the OTA binary."""
 import argparse
 import hashlib
 import json
